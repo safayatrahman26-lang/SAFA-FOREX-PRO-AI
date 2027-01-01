@@ -4,66 +4,66 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SAFA FOREX PRO AI</title>
 <style>
-:root{color-scheme:dark;--bg:#070b18;--panel:#111d34;--line:#29415f;--cyan:#42eaff;--green:#43f5a4;--red:#ff647d;--muted:#9aafca}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#17365a 0,transparent 38%),var(--bg);color:#f3f7ff;font:15px Arial,sans-serif}
-main{max-width:780px;margin:auto;padding:20px}.brand{font-size:27px;font-weight:900;color:var(--cyan);letter-spacing:1px;text-shadow:0 0 18px #1387ad}.sub{color:var(--muted);margin:7px 0 20px}
-.panel{background:linear-gradient(145deg,#142440,#0c1529);border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 12px 35px #0005}
-h2{font-size:16px;margin:0 0 14px;color:#dcecff}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}select,button{width:100%;border-radius:10px;border:1px solid #355071;background:#081226;color:white;padding:12px;font-size:14px}
-button{background:linear-gradient(90deg,#087eaa,#1558a7);border:0;font-weight:700;cursor:pointer;margin-top:10px}
-.status{padding:11px;border-radius:10px;background:#081226;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
-.price{font-size:32px;font-weight:800;color:var(--green);margin:8px 0}.muted{color:var(--muted);font-size:12px}.signal{font-size:20px;font-weight:800;margin:8px 0}.green{color:var(--green)}.red{color:var(--red)}
-.footer{text-align:center;color:#7187a6;font-size:11px;padding:18px}
-</style></head>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#070b18;color:#f4f7ff;font:15px Arial}main{max-width:760px;margin:auto;padding:20px}.brand{font-size:27px;font-weight:900;color:#42eaff}.panel{background:#111d34;border:1px solid #29415f;border-radius:16px;padding:17px;margin:14px 0}label{display:block;color:#9aafca;font-size:12px;margin:12px 0 6px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #355071;background:#081226;color:white;font-size:15px}button{background:#087eaa;border:0;font-weight:bold;margin-top:12px}.status{padding:12px;background:#081226;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}.price{font-size:30px;color:#43f5a4;font-weight:bold;margin:12px 0}.signal{font-size:26px;font-weight:bold;margin:12px 0}.muted{color:#9aafca;font-size:12px}.green{color:#43f5a4}.red{color:#ff647d}
+</style>
+</head>
 <body><main>
-<div class="brand">SAFA FOREX PRO AI</div><div class="sub">FOREX LIVE DATA DASHBOARD · M5</div>
-<section class="panel"><h2>LIVE MARKET SCANNER</h2>
-<div class="row"><div><label for="pair">FOREX PAIR</label><select id="pair">
-<option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option><option>NZD/USD</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>EUR/CHF</option>
-</select></div><div><label>TIMEFRAME</label><select disabled><option>M5</option></select></div><div><label>SCAN INTERVAL</label><select id="interval"><option value="60000">1 minute</option><option value="30000">30 seconds</option><option value="120000">2 minutes</option></select></div></div>
-<button id="connect">CONNECT & LOAD LIVE DATA</button><div id="status" class="status">Ready to connect to Twelve Data.</div><div id="price" class="price">--</div><div id="meta" class="muted">Waiting for market data.</div></section>
-<section class="panel"><h2>MARKET SIGNAL INDICATOR</h2><div id="signal" class="signal">WAITING FOR DATA</div><div id="signalInfo" class="muted">Signal indicator uses recent price movement only. It is not a guaranteed prediction.</div></section>
-<section class="panel"><h2>RECENT QUOTE</h2><div id="recent" class="muted">No quote received yet.</div></section>
-<div class="footer">SAFA FOREX PRO AI · Forex market risk is high. Always use risk management.</div>
+<div class="brand">SAFA FOREX PRO AI</div><p class="muted">FOREX LIVE SCANNER · M5 · AUTO SCAN 1 MINUTE</p>
+<section class="panel"><h3>API CONNECTION</h3><label for="key">YOUR NEW TWELVE DATA API KEY</label><input id="key" type="password" placeholder="Paste your new API key here"><button id="save">SAVE API KEY</button><div id="status" class="status">Enter your new API key to connect.</div></section>
+<section class="panel"><h3>MARKET SCANNER</h3><label for="pair">FOREX PAIR</label><select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option><option>NZD/USD</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>EUR/CHF</option></select>
+<div class="price" id="price">--</div><div class="muted" id="meta">Waiting for market data.</div><button id="scan">SCAN MARKET &amp; GET SIGNAL</button></section>
+<section class="panel"><h3>MARKET SIGNAL · M5</h3><div id="signal" class="signal">WAITING</div><div id="info" class="muted">EMA 9/21 and RSI 14 indicator. Not a guaranteed prediction.</div></section>
+<div class="muted">High-risk market. Use risk management. Signals are informational only.</div>
 </main>
 <script>
-const TWELVE_DATA_KEY = "ee272a9de793408c8fe0fc1f14ee0052";
-const statusBox=document.getElementById('status'), priceBox=document.getElementById('price'), metaBox=document.getElementById('meta');
-const signalBox=document.getElementById('signal'), signalInfo=document.getElementById('signalInfo'), recentBox=document.getElementById('recent');
-let timer=null, lastPrice=null;
-async function loadQuote(){
- const pair=document.getElementById('pair').value;
- statusBox.textContent='Connecting to Twelve Data for '+pair+'…';
- try{
-  const url='https://api.twelvedata.com/quote?symbol='+encodeURIComponent(pair)+'&apikey='+encodeURIComponent(TWELVE_DATA_KEY);
-  const res=await fetch(url); const d=await res.json();
-  if(!res.ok || d.status==='error' || d.code || !d.close) throw new Error(d.message||d.msg||'API request failed');
-  const current=Number(d.close); if(!Number.isFinite(current)) throw new Error('Invalid quote returned');
-  priceBox.textContent=current.toFixed(pair.includes('JPY')?3:5);
-  const pct=Number(d.percent_change||0);
-  metaBox.textContent=pair+' · Change '+pct.toFixed(3)+'% · '+(d.datetime||'Latest quote');
-  statusBox.textContent='CONNECTED · LIVE QUOTE RECEIVED';
-  if(lastPrice!==null){
-   const diff=current-lastPrice;
-   if(diff>0){signalBox.textContent='PRICE MOVING UP';signalBox.className='signal green';}
-   else if(diff<0){signalBox.textContent='PRICE MOVING DOWN';signalBox.className='signal red';}
-   else{signalBox.textContent='PRICE UNCHANGED';signalBox.className='signal';}
-   signalInfo.textContent='Direction compared with the previous fetched quote; not an AI trading recommendation.';
-  }else{signalBox.textContent='LIVE DATA CONNECTED';signalBox.className='signal green';}
-  lastPrice=current;
-  recentBox.textContent='Pair: '+pair+' | Price: '+current+' | Change: '+pct.toFixed(3)+'% | Time: '+(d.datetime||'not supplied');
- }catch(e){
-  statusBox.textContent='API ERROR: '+e.message;
-  signalBox.textContent='DATA NOT AVAILABLE';signalBox.className='signal red';
-  signalInfo.textContent='Check API key, API plan, request limits, and browser network access.';
- }
+const $=id=>document.getElementById(id);
+let timer=null;
+$("key").value=localStorage.getItem("safa_td_key_v2")||"";
+function ema(values,period){
+  const k=2/(period+1); let value=values[values.length-1];
+  for(let i=values.length-2;i>=0;i--) value=values[i]*k+value*(1-k);
+  return value;
 }
-function startAuto(){
- if(timer)clearInterval(timer);
- loadQuote();
- timer=setInterval(loadQuote,Number(document.getElementById('interval').value));
+function calcRsi(values,period=14){
+  let gains=0,losses=0;
+  for(let i=1;i<=period;i++){const change=values[i-1]-values[i];if(change>0)gains+=change;else losses-=change;}
+  if(losses===0)return 100;
+  return 100-100/(1+gains/losses);
 }
-document.getElementById('connect').addEventListener('click',startAuto);
-document.getElementById('pair').addEventListener('change',()=>{lastPrice=null;loadQuote();});
-document.getElementById('interval').addEventListener('change',()=>{if(timer)startAuto();});
-</script></body></html>
+async function scan(){
+  const key=localStorage.getItem("safa_td_key_v2");
+  if(!key){$("status").textContent="Enter and save your new API key first.";return;}
+  const pair=$("pair").value;
+  $("status").textContent="Connecting and scanning "+pair+"…";
+  $("signal").textContent="SCANNING…";$("signal").className="signal";
+  try{
+    const url="https://api.twelvedata.com/time_series?symbol="+encodeURIComponent(pair)+"&interval=5min&outputsize=80&apikey="+encodeURIComponent(key);
+    const response=await fetch(url);const data=await response.json();
+    if(!response.ok||data.status==="error"||!data.values)throw new Error(data.message||"API request failed");
+    const closes=data.values.map(c=>Number(c.close));
+    if(closes.length<30)throw new Error("Not enough candle data returned");
+    const recent=closes.slice(0,30);
+    const fast=ema(recent,9),slow=ema(recent,21),rsi=calcRsi(closes.slice(0,15));
+    let signal="WAIT",className="signal";
+    if(fast>slow&&rsi>=50&&rsi<=70){signal="BUY";className+=" green";}
+    else if(fast<slow&&rsi>=30&&rsi<50){signal="SELL";className+=" red";}
+    $("signal").textContent=signal;$("signal").className=className;
+    $("price").textContent=closes[0].toFixed(pair.includes("JPY")?3:5);
+    $("meta").textContent=pair+" · EMA9 "+fast.toFixed(5)+" · EMA21 "+slow.toFixed(5)+" · RSI14 "+rsi.toFixed(1)+" · "+data.values[0].datetime;
+    $("status").textContent="LIVE DATA CONNECTED · SCAN COMPLETE";
+    $("info").textContent="M5 technical indicator. WAIT means no matching setup. Not financial advice.";
+  }catch(error){
+    $("status").textContent="API ERROR: "+error.message;
+    $("signal").textContent="NO SIGNAL";$("signal").className="signal red";
+  }
+}
+$("save").addEventListener("click",()=>{
+  const key=$("key").value.trim();
+  if(!key){$("status").textContent="Paste your new API key first.";return;}
+  localStorage.setItem("safa_td_key_v2",key);
+  $("status").textContent="API key saved in this browser. Starting scan…";
+  scan();if(timer)clearInterval(timer);timer=setInterval(scan,60000);
+});
+$("scan").addEventListener("click",scan);
+</script>
+</body></html>
