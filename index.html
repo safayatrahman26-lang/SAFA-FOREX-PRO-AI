@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>SAFA FOREX PRO AI</title>
+  <style>
+    :root{--bg:#080d1b;--panel:#101a2d;--panel2:#0c1425;--line:#21324d;--text:#eaf2ff;--muted:#91a4c2;--cyan:#28e6df;--blue:#5c8cff;--green:#3be49a;--red:#ff647c;--yellow:#ffd166}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 20% 0%,#15264a 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#102d38 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+    .wrap{max-width:1120px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#536bff);display:grid;place-items:center;color:#06101e;font-weight:900;font-size:20px;box-shadow:0 0 25px #28e6df44}
+    h1{font-size:20px;letter-spacing:1.2px;margin:0}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}.status{border:1px solid #6b4c28;background:#302515;color:var(--yellow);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px}
+    .hero{border:1px solid #25405b;background:linear-gradient(120deg,#122541dd,#101a2ddd);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 14px 50px #0004}
+    .hero h2{margin:0 0 7px;font-size:clamp(22px,4vw,32px)}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:linear-gradient(160deg,#111e33,#0d1628);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+    .card h3{margin:0 0 16px;font-size:13px;letter-spacing:1.4px;color:#b9c9e2}.field{margin-bottom:14px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px;letter-spacing:.7px}
+    select{width:100%;padding:13px 14px;border:1px solid #2a4262;border-radius:11px;background:#0a1323;color:var(--text);font-size:14px;outline:none}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scan{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(90deg,#20d8d1,#5688ff);color:#071322;font-weight:900;font-size:14px;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 25px #28e6df2b}.scan:active{transform:scale(.99)}
+    .signal{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px dashed #294360;border-radius:14px;background:#0a1424;padding:18px}
+    .signal-icon{font-size:32px;margin-bottom:10px}.signal strong{font-size:18px;letter-spacing:1px}.signal p{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0a1424;border:1px solid #1d304b;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.stat b{font-size:14px}
+    .chart{height:170px;border:1px solid #1c304a;border-radius:13px;background:linear-gradient(#0b1526,#0a1220);overflow:hidden;position:relative}.chart svg{width:100%;height:100%}.chart-note{position:absolute;top:12px;left:13px;color:#8298b8;font-size:10px}
+    .notice{margin-top:16px;border:1px solid #554323;background:#211c13;color:#e8c987;border-radius:12px;padding:13px;font-size:11px;line-height:1.6}
+    .foot{text-align:center;color:#627896;font-size:10px;margin-top:22px;letter-spacing:.6px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:16px 12px 30px}.hero{padding:18px}.top{align-items:flex-start}.status{font-size:9px;padding:7px 9px}.stats{gap:7px}.stat{padding:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">S</div><div><h1>SAFA FOREX PRO AI</h1><div class="sub">SMART FOREX SIGNAL DASHBOARD</div></div></div>
+      <div class="status" id="connectionStatus">● API NOT CONNECTED</div>
+    </header>
+
+    <section class="hero">
+      <h2>Trade smarter. Stay disciplined.</h2>
+      <p>Forex market analysis dashboard · M5 signal timeframe · 1-minute scan interval</p>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h3>MARKET SETTINGS</h3>
+        <div class="field"><label for="pair">CURRENCY PAIR</label>
+          <select id="pair">
+            <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option>
+            <option>AUD/USD</option><option>USD/CAD</option><option>NZD/USD</option><option>EUR/GBP</option>
+            <option>EUR/JPY</option><option>GBP/JPY</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="timeframe">TIMEFRAME</label><select id="timeframe"><option value="5min">M5 · 5 MIN</option></select></div>
+          <div class="field"><label for="interval">SCAN INTERVAL</label><select id="interval"><option value="1">1 MINUTE</option></select></div>
+        </div>
+        <button class="scan" id="scanButton" type="button">SCAN MARKET</button>
+        <div class="stats">
+          <div class="stat"><span>MARKET</span><b>FOREX</b></div>
+          <div class="stat"><span>TIMEFRAME</span><b>M5</b></div>
+          <div class="stat"><span>SCAN</span><b>1 MIN</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>AI SIGNAL RESULT</h3>
+        <div class="signal" aria-live="polite">
+          <div class="signal-icon">⌁</div>
+          <strong id="signalTitle">WAITING FOR CONNECTION</strong>
+          <p id="signalText">Connect a secure live market-data service to receive real analysis. No signal is being generated yet.</p>
+        </div>
+        <div class="notice" id="notice">SECURITY: Your Twelve Data API key and Telegram bot token must be stored on a secure backend. Do not paste either secret into this HTML file.</div>
+      </section>
+
+      <section class="card" style="grid-column:1/-1">
+        <h3>MARKET OVERVIEW</h3>
+        <div class="chart">
+          <div class="chart-note">LIVE CHART · WAITING FOR MARKET DATA</div>
+          <svg viewBox="0 0 900 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28e6df" stop-opacity=".22"/><stop offset="1" stop-color="#28e6df" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 42 H900 M0 85 H900 M0 128 H900" stroke="#1b2b43" stroke-width="1" stroke-dasharray="4 7" fill="none"/>
+            <path d="M0 120 L60 110 L110 118 L170 78 L230 92 L290 65 L350 82 L410 45 L470 70 L530 58 L590 86 L650 48 L710 62 L770 30 L830 47 L900 25 L900 170 L0 170Z" fill="url(#area)"/>
+            <path d="M0 120 L60 110 L110 118 L170 78 L230 92 L290 65 L350 82 L410 45 L470 70 L530 58 L590 86 L650 48 L710 62 L770 30 L830 47 L900 25" stroke="#28e6df" stroke-width="2.5" fill="none" opacity=".7"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <div class="foot">SAFA FOREX PRO AI · ANALYSIS TOOL · TRADE RESPONSIBLY</div>
+  </div>
+  <script>
+    (function(){
+      const button = document.getElementById('scanButton');
+      const pair = document.getElementById('pair');
+      const title = document.getElementById('signalTitle');
+      const message = document.getElementById('signalText');
+      const status = document.getElementById('connectionStatus');
+      if (!button || !pair || !title || !message || !status) return;
+      button.addEventListener('click', function(){
+        title.textContent = 'DATA NOT CONNECTED';
+        message.textContent = pair.value + ' · M5 · Live market feed is not configured. Connect the secure backend before scanning.';
+        status.textContent = '● API NOT CONNECTED';
+      });
+    })();
+  </script>
+</body>
+</html>
